@@ -1,0 +1,29 @@
+
+name: Public Runner Probe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-runner-probe
+  cancel-in-progress: true
+
+jobs:
+  runner-probe:
+    name: Verify GitHub-hosted runner allocation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Confirm runner allocation and execute a harmless step
+        shell: bash
+        run: |
+          echo "PUBLIC_RUNNER_PROBE=started"
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_ARCH=$RUNNER_ARCH"
+          echo "RUNNER_NAME=$RUNNER_NAME"
+          echo "PUBLIC_RUNNER_PROBE=completed"
